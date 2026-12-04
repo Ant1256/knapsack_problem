@@ -1,12 +1,10 @@
 mod knapsack;
 mod greedy_approximation;
 mod evolutionary;
-mod idgeneration;
 
-use self::knapsack::{Knapsack, Item};
+use self::knapsack::{Knapsack, Item, IdGenerator};
 use self::greedy_approximation::greedy_approximation;
 use self::evolutionary::{Individual, Hyperparameters, genetic_algorithm};
-use self::idgeneration::IdGenerator;
 
 fn main() {
     let mut id_generator = IdGenerator::new();
