@@ -11,8 +11,10 @@ use std::collections::HashSet;
 
 mod item;
 mod itemidgeneration;
+mod itemgeneration;
 pub use self::item::Item;
 pub use self::itemidgeneration::IdGenerator;
+pub use self::itemgeneration::ItemGenerator;
 
 pub struct Knapsack {
     max_weight: u32,
