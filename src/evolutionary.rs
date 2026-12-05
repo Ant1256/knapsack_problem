@@ -15,7 +15,7 @@ pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparam
     let mut current_max_val = current_max.genes().total_value();
     let mut population: Vec<Individual> = vec![start];
     let mut next_generation: Vec<Individual>;
-    for iter_num in 0..hp.total_iterations() {
+    for iter_num in 0..=hp.total_iterations() {
         next_generation = Vec::new();
         for indiv in &population {
             next_generation.append(&mut indiv.make_children(hp, all_items));

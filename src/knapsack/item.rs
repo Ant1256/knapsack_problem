@@ -6,7 +6,7 @@
 //! - A weight which represents the total fraction of knapsack ressources that this item consumes and that, thus, will not be available for other items
 //! - A value which is the gain that the knapsack problem wants to maximize
 
-use super::super::IdGenerator;
+use super::IdGenerator;
 
 #[derive(Debug)]
 pub struct Item {
