@@ -11,7 +11,7 @@ fn main() {
     let max_value: u32 = 200;
     let max_weight: u32 = 2000;
     let mut the_id_gen = IdGenerator::new();
-    let mut all_items: Vec<Item> = ItemGenerator::generate(&mut the_id_gen, 30, max_value, max_weight, 5, 10);
+    let all_items: Vec<Item> = ItemGenerator::generate(&mut the_id_gen, 30, max_value, max_weight, 5, 10);
     println!("{:?}", all_items);
     println!("");
 

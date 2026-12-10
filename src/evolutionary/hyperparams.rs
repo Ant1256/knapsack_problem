@@ -37,7 +37,7 @@ impl Hyperparameters {
             growth_factor: 1.0,
             max_total_value: sum_of_values(all_items),
             mut_chance: 10,
-            total_iterations: 10000,
+            total_iterations: 10_000,
             max_individuals: 2000,
         }
     }
@@ -109,7 +109,7 @@ impl Hyperparameters {
         if new_val == 0 {
             panic!("The maximum individuals amount cannot be zero.");
         }
-        self.total_iterations = new_val;
+        self.max_individuals = new_val;
     }
 }
 
@@ -119,4 +119,121 @@ fn sum_of_values(all_items: &Vec<Item>) -> u32 {
         res += item.value();
     }
     res
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use super::super::super::knapsack::IdGenerator;
+
+    fn base_hps() -> Hyperparameters {
+        let mut id_gen = IdGenerator::new();
+        let all_items = vec![Item::new(&mut id_gen, 60, 3), Item::new(&mut id_gen, 60, 4), Item::new(&mut id_gen, 60, 3)];
+        let hp = Hyperparameters::new(&all_items);
+        return hp;
+    }
+
+    #[test]
+    fn test_new() {
+        let mut id_gen = IdGenerator::new();
+        let all_items = vec![Item::new(&mut id_gen, 60, 5), Item::new(&mut id_gen, 60, 5), Item::new(&mut id_gen, 60, 10)];
+        let hp = Hyperparameters::new(&all_items);
+        assert_eq!(hp.max_children(), 20);
+        assert_eq!(hp.growth_factor(), 1.0);
+        assert_eq!(hp.max_total_value(), 20);
+        assert_eq!(hp.mut_chance(), 10);
+        assert_eq!(hp.total_iterations(), 10_000);
+        assert_eq!(hp.max_individuals(), 2000);
+    }
+
+    #[test]
+    fn test_change_max_children() {
+        let mut hp = base_hps();
+        hp.change_max_children(60);
+        assert_eq!(hp.max_children(), 60);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_max_children() {
+        let mut hp = base_hps();
+        hp.change_max_children(0);
+    }
+
+    #[test]
+    fn test_change_growth_factor() {
+        let mut hp = base_hps();
+        hp.change_growth_factor(2.35);
+        assert_eq!(hp.growth_factor(), 2.35);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_growth_factor() {
+        let mut hp = base_hps();
+        hp.change_growth_factor(0.0);
+    }
+
+    #[test]
+    fn test_change_max_total_value() {
+        let mut hp = base_hps();
+        hp.change_max_total_value(30);
+        assert_eq!(hp.max_total_value(), 30);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_max_total_value() {
+        let mut hp = base_hps();
+        hp.change_max_total_value(0);
+    }
+
+    #[test]
+    fn test_change_mut_chance() {
+        let mut hp = base_hps();
+        hp.change_mut_chance(3);
+        assert_eq!(hp.mut_chance(), 3);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_mut_chance() {
+        let mut hp = base_hps();
+        hp.change_mut_chance(0);
+    }
+
+    #[test]
+    fn test_change_total_iterations() {
+        let mut hp = base_hps();
+        hp.change_total_iterations(20_000);
+        assert_eq!(hp.total_iterations(), 20_000);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_total_iterations() {
+        let mut hp = base_hps();
+        hp.change_total_iterations(0);
+    }
+
+    #[test]
+    fn test_change_max_individuals() {
+        let mut hp = base_hps();
+        hp.change_max_individuals(100);
+        assert_eq!(hp.max_individuals(), 100);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_invalid_change_max_individuals() {
+        let mut hp = base_hps();
+        hp.change_max_individuals(0);
+    }
+
+    #[test]
+    fn test_sum_of_values() {
+        let mut id_gen = IdGenerator::new();
+        let all_items = vec![Item::new(&mut id_gen, 100, 10), Item::new(&mut id_gen, 60, 15), Item::new(&mut id_gen, 60, 15)];
+        assert_eq!(sum_of_values(&all_items), 40);
+    }
 }
