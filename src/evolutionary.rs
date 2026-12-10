@@ -14,13 +14,12 @@ pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparam
     let mut current_max: Individual = start.clone();
     let mut current_max_val = current_max.genes().total_value();
     let mut population: Vec<Individual> = vec![start];
-    let mut next_generation: Vec<Individual>;
     for iter_num in 0..=hp.total_iterations() {
-        next_generation = Vec::new();
+        let mut next_generation: Vec<Individual> = Vec::new();
         for indiv in &population {
             next_generation.append(&mut indiv.make_children(hp, all_items));
         }
-        population = next_generation;
+        population.extend(next_generation);
         for indiv in &population {
             if indiv.genes().total_value() > current_max_val {
                 current_max = indiv.clone();

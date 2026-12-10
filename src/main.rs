@@ -2,15 +2,16 @@ mod knapsack;
 mod greedy_approximation;
 mod evolutionary;
 
-use self::knapsack::{Knapsack, Item, ItemGenerator};
+use self::knapsack::{Knapsack, Item, ItemGenerator, IdGenerator};
 use self::greedy_approximation::greedy_approximation;
-use self::evolutionary::{Individual, Hyperparameters, genetic_algorithm};
+use self::evolutionary::{Hyperparameters, genetic_algorithm};
 
 fn main() {
     // Items generated
     let max_value: u32 = 200;
     let max_weight: u32 = 2000;
-    let all_items: Vec<Item> = ItemGenerator::generate(30, max_value, max_weight, 5, 10);
+    let mut the_id_gen = IdGenerator::new();
+    let mut all_items: Vec<Item> = ItemGenerator::generate(&mut the_id_gen, 30, max_value, max_weight, 5, 10);
     println!("{:?}", all_items);
     println!("");
 
