@@ -10,6 +10,7 @@ use libm::exp;
 use super::super::knapsack::{Knapsack, Item};
 use super::Hyperparameters;
 
+#[derive(Debug)]
 pub struct Individual {
     genes: Knapsack,
 }
@@ -37,10 +38,6 @@ impl Individual {
         }
     }
 
-    pub fn show(&self, all_items: &Vec<Item>) {
-        self.genes.show(all_items);
-    }
-
     fn modify_random_gene(&mut self, all_items: &Vec<Item>) {
         let mut rng = rand::rng();
         let addable_items = self.genes.addable_items(all_items);
@@ -48,11 +45,11 @@ impl Individual {
 
         if addable_items.len() + withdrawable_items.len() == 0 {
             return;
-        } 
+        }
         
         else if addable_items.len() == 0 {
             self.genes.withdraw_item(&withdrawable_items[rng.random_range(0..withdrawable_items.len())]);
-        } 
+        }
         
         else if withdrawable_items.len() == 0 {
             self.genes.add_item(&addable_items[rng.random_range(0..addable_items.len())]);
@@ -98,5 +95,31 @@ impl Individual {
 
     pub fn genes(&self) -> &Knapsack {
         & self.genes
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use crate::IdGenerator;
+
+    fn base_indiv() -> Individual {
+        let mut id_gen = IdGenerator::new();
+        let an_item = Item::new(&mut id_gen, 200, 10);
+        let all_items = vec![an_item];
+        let mut the_knapsack = Knapsack::new(2000);
+        the_knapsack.add_item(&all_items[0]);
+        return Individual::from(&the_knapsack);
+    }
+
+    #[test]
+    fn test_from() {
+        let mut id_gen = IdGenerator::new();
+        let an_item = Item::new(&mut id_gen, 200, 10);
+        let all_items = vec![an_item];
+        let mut the_knapsack = Knapsack::new(2000);
+        the_knapsack.add_item(&all_items[0]);
+        let the_indiv = Individual::from(&the_knapsack);
+        assert_eq!(the_indiv.genes(), &the_knapsack);
     }
 }

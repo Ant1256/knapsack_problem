@@ -16,6 +16,7 @@ pub use self::item::Item;
 pub use self::itemidgeneration::IdGenerator;
 pub use self::itemgeneration::ItemGenerator;
 
+#[derive(Debug)]
 pub struct Knapsack {
     max_weight: u32,
     total_weight: u32,

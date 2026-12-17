@@ -70,6 +70,7 @@ impl Hyperparameters {
 
     // Setters
 
+    #[allow(dead_code)]
     pub fn change_max_children(&mut self, new_val: u32) {
         if new_val == 0 {
             panic!("The maximum amount of children cannot be zero.");
@@ -77,6 +78,7 @@ impl Hyperparameters {
         self.max_children = new_val;
     }
 
+    #[allow(dead_code)]
     pub fn change_growth_factor(&mut self, new_val: f64) {
         if new_val <= 0.0 {
             panic!("The groth factor must be strictly positive.");
@@ -84,6 +86,7 @@ impl Hyperparameters {
         self.growth_factor = new_val;
     }
 
+    #[allow(dead_code)]
     pub fn change_max_total_value(&mut self, new_val: u32) {
         if new_val == 0 {
             panic!("The maximum total value cannot be zero.");
@@ -91,6 +94,7 @@ impl Hyperparameters {
         self.max_total_value = new_val;
     }
 
+    #[allow(dead_code)]
     pub fn change_mut_chance(&mut self, new_val: usize) {
         if new_val == 0 {
             panic!("The mut chance cannot be zero.");
@@ -98,6 +102,7 @@ impl Hyperparameters {
         self.mut_chance = new_val;
     }
 
+    #[allow(dead_code)]
     pub fn change_total_iterations(&mut self, new_val: usize) {
         if new_val == 0 {
             panic!("The total iterations number cannot be zero.");
@@ -105,6 +110,7 @@ impl Hyperparameters {
         self.total_iterations = new_val;
     }
 
+    #[allow(dead_code)]
     pub fn change_max_individuals(&mut self, new_val: usize) {
         if new_val == 0 {
             panic!("The maximum individuals amount cannot be zero.");
