@@ -116,4 +116,8 @@ impl Knapsack {
         self.total_value
     }
 
+    pub fn configuration(&self) -> &HashSet<usize> {
+        & self.configuration
+    }
+
 }

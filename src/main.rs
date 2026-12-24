@@ -1,17 +1,20 @@
 mod knapsack;
 mod greedy_approximation;
 mod evolutionary;
+mod random_strategies;
 
 use self::knapsack::{Knapsack, Item, ItemGenerator, IdGenerator};
 use self::greedy_approximation::greedy_approximation;
 use self::evolutionary::{Hyperparameters, genetic_algorithm};
+use self::random_strategies::{RandomGenStrategy, UniformGenStrategy, TestGenStrategy};
 
 fn main() {
     // Items generated
     let max_value: u32 = 200;
     let max_weight: u32 = 2000;
     let mut the_id_gen = IdGenerator::new();
-    let all_items: Vec<Item> = ItemGenerator::generate(&mut the_id_gen, 30, max_value, max_weight, 5, 10);
+    let mut the_random_gen_strat_item = UniformGenStrategy::new();
+    let all_items: Vec<Item> = ItemGenerator::generate(&mut the_id_gen, &mut the_random_gen_strat_item, 30, max_value, max_weight, 5, 10);
     println!("{:?}", all_items);
     println!("");
 

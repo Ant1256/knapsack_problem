@@ -9,21 +9,19 @@
 //! - value_round : all values generated are rounded to a multiple of value_round
 //! - weight_round : all weights generated are rounded to a multiple of weight_round 
 
-use rand::RngExt;
+use crate::RandomGenStrategy;
+use super::{Item, IdGenerator};
 
 pub struct ItemGenerator {}
 
-use super::{Item, IdGenerator};
-
 impl ItemGenerator {
-    pub fn generate(the_id_gen: &mut IdGenerator, how_many: usize, max_included_value: u32, max_included_weight: u32, value_round: u32, weight_round: u32) -> Vec<Item> {
-        let mut rng = rand::rng();
+    pub fn generate<Strat: RandomGenStrategy>(the_id_gen: &mut IdGenerator, the_random_gen_strat: &mut Strat, how_many: usize, max_included_value: u32, max_included_weight: u32, value_round: u32, weight_round: u32) -> Vec<Item> {
         let mut res: Vec<Item> = Vec::new();
         let mut ith_value: u32;
         let mut ith_weight: u32;
         for _ in 0..how_many {
-            ith_value = (rng.random_range(value_round..=max_included_value) / value_round) * value_round;
-            ith_weight = (rng.random_range(weight_round..=max_included_weight) / weight_round) * weight_round;
+            ith_value = (the_random_gen_strat.random_range(value_round..=max_included_value) / value_round) * value_round;
+            ith_weight = (the_random_gen_strat.random_range(weight_round..=max_included_weight) / weight_round) * weight_round;
             res.push(Item::new(the_id_gen, ith_weight, ith_value));
         }
         res

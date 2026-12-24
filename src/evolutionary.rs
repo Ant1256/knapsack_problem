@@ -1,4 +1,3 @@
-use rand::seq::SliceRandom;
 use std::cmp::min;
 
 mod individual;
@@ -7,8 +6,10 @@ mod hyperparams;
 pub use individual::Individual;
 pub use hyperparams::Hyperparameters;
 use super::{Item, Knapsack, greedy_approximation};
+use crate::{RandomGenStrategy, UniformGenStrategy, TestGenStrategy};
 
 pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparameters, logs: bool) -> Knapsack {
+    let mut the_random_gen_strategy = UniformGenStrategy::new();
     let start_knapsack = greedy_approximation(all_items, max_weight);
     let start = Individual::from(&start_knapsack);
     let mut current_max: Individual = start.clone();
@@ -17,7 +18,7 @@ pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparam
     for iter_num in 0..=hp.total_iterations() {
         let mut next_generation: Vec<Individual> = Vec::new();
         for indiv in &population {
-            next_generation.append(&mut indiv.make_children(hp, all_items));
+            next_generation.append(&mut indiv.make_children(hp, all_items, &mut the_random_gen_strategy));
         }
         population.extend(next_generation);
         for indiv in &population {
@@ -27,7 +28,7 @@ pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparam
                 println!("Nouveau maximum : {}", current_max_val);
             }
         }
-        shrink_population(&mut population, hp.max_individuals());
+        population = shrink_population(&population, hp.max_individuals(), &mut the_random_gen_strategy);
         if logs {
             if iter_num % 100 == 0 {
                 println!("-----------------------------------------------");
@@ -41,10 +42,8 @@ pub fn genetic_algorithm(all_items: &Vec<Item>, max_weight: u32, hp: &Hyperparam
     current_max.genes().clone()
 }
 
-fn shrink_population(population: &mut Vec<Individual>, max_amount: usize) {
-    let mut rng = rand::rng();
-    population.shuffle(&mut rng);
-    *population = population[..min(max_amount, population.len())].to_vec();
+fn shrink_population<Strat: RandomGenStrategy>(population: &Vec<Individual>, max_amount: usize, rd_gen_strat: &mut Strat) -> Vec<Individual> {
+    rd_gen_strat.shuffle(population)[..min(max_amount, population.len())].to_vec()
 }
 
 fn mode(population: &Vec<Individual>) -> Individual {
